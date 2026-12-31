@@ -1,4 +1,4 @@
-# Villa Adria
+# Kafa
 
 A shared to-do list for two. Static site on GitHub Pages, no build step.
 

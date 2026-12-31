@@ -38,11 +38,11 @@ function render() {
     const label = el('label', { htmlFor: 'c-' + id }, el('b', { textContent: i.text }));
     if (i.note) label.append(el('span', { className: 'note', textContent: i.note }));
     const mine = i.by === me;
-    label.append(el('span', { className: 'meta' }, el('i', { className: mine ? 'who mine' : 'who', textContent: i.by || 'Islander' }), String(i.tag || '')));
+    label.append(el('span', { className: 'meta' }, el('i', { className: mine ? 'who mine' : 'who', textContent: i.by || 'Guest' }), String(i.tag || '')));
     return el('li', {}, box, label, el('button', { type: 'button', className: 'edit', textContent: 'Edit', ariaLabel: 'Edit ' + i.text, onclick: () => openEdit(id) }));
   }));
   $('empty').hidden = shown.length > 0;
-  $('empty').textContent = view === 'done' ? 'Nothing ticked off yet.' : tag === 'All' ? 'The villa is quiet. Add the first plan above.' : `No ${tag.toLowerCase()} plans yet.`;
+  $('empty').textContent = view === 'done' ? 'Nothing ticked off yet.' : tag === 'All' ? 'The džezva is on. Add the first plan above.' : `No ${tag.toLowerCase()} plans yet.`;
   $('me').textContent = me || 'Set your name';
 }
 
@@ -68,7 +68,7 @@ async function sync() {
     await remote.sync(() => items, next => {
       const fresh = Object.entries(next).filter(([id, i]) => !items[id] && !i.deleted && i.by !== me);
       items = next; save('items', items); render();
-      if (!firstSync && fresh.length) toast(`I’ve got a text! ${fresh[0][1].by || 'Your partner'} added “${fresh[0][1].text}”`);
+      if (!firstSync && fresh.length) toast(`Kafa’s ready! ${fresh[0][1].by || 'Your partner'} added “${fresh[0][1].text}”`);
     });
     firstSync = false; status('Shared and up to date');
   } catch (e) {
@@ -104,7 +104,7 @@ $('edit-form').onsubmit = e => {
 };
 $('delete').onclick = () => {
   const id = editing; $('edit').close(); put(id, { deleted: true });
-  toast('Dumped from the villa', () => put(id, { deleted: false }));
+  toast('Down to the grounds', () => put(id, { deleted: false }));
 };
 
 $('me').onclick = () => { $('name-text').value = me; $('name').showModal(); };
