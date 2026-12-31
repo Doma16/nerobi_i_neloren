@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5b1c6b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<title>Villa Adria</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b1c6b"/><stop offset=".55" stop-color="#e83e7c"/><stop offset="1" stop-color="#ffad5c"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f58a6c"/><stop offset="1" stop-color="#147f91"/></linearGradient>
+<linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0e6"/><stop offset="1" stop-color="#12b5bd"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v330H0z"/>
+<circle cx="600" cy="292" r="84" fill="#ffe08a"/>
+<path fill="#c9487f" d="M0 330v-22q90-52 190-30 80-34 170 14 60 8 100 38zM760 330q70-44 160-38 90-50 180-14 60-8 100 8v44z"/>
+<path fill="#99306f" d="M880 330q60-30 130-22 90-34 190-6v28z"/>
+<path fill="url(#sea)" d="M0 330h1200v110H0z"/>
+<g fill="#ffe08a"><path d="M530 338h140v5H530zM552 353h100v5H552zM512 369h150v5H512zM572 386h84v5h-84zM548 404h112v5H548z"/></g>
+<path fill="#fff" d="M424 366l28-54v54zM457 366v-44l20 44z"/><path fill="#5b1c6b" d="M416 370h68l-10 12h-48z"/>
+<path fill="#f8dfc4" d="M0 426q600-26 1200 0v94H0z"/>
+<ellipse cx="640" cy="482" rx="270" ry="34" fill="#fff6e8"/><ellipse cx="640" cy="480" rx="250" ry="26" fill="url(#pool)"/>
+<path d="M470 476q40-10 80 0t80 0M640 490q40-8 80 0t80 0" fill="none" stroke="#e9fffb" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="560" cy="478" rx="34" ry="11" fill="none" stroke="#ff4f93" stroke-width="11"/>
+<!-- villa -->
+<path fill="#fff1dd" d="M930 236h270v208H930z"/><path fill="#ecc4a8" d="M1100 236h100v208h-100z"/>
+<path fill="#d9573f" d="M912 236l30-36h258v36z"/><path fill="#b43e36" d="M912 236h288v8H912z"/>
+<path fill="#ffd36e" d="M958 444v-92a34 34 0 0 1 68 0v92zM1118 444v-92a30 30 0 0 1 60 0v92z"/>
+<path fill="#ffd36e" d="M964 262h56v34h-56zM1120 262h56v34h-56z"/>
+<path fill="none" stroke="#a4503f" stroke-width="4" d="M992 318v126M1148 322v122M992 262v34M1148 262v34"/>
+<!-- fire pit -->
+<path fill="#ff7a2f" d="M296 452q-14-34 14-62 0 18 14 24 2-22 18-34 22 40 8 72z"/><path fill="#ffe08a" d="M310 452q-4-20 14-34 16 18 10 34z"/>
+<path fill="#5b1c6b" d="M272 448h104l-14 28h-76z"/>
+<!-- palms -->
+<path fill="none" stroke="#4a1a4f" stroke-width="16" stroke-linecap="round" d="M96 470q34-130 14-268"/>
+<g fill="#2b1140"><path d="M110 204q60-66 134-22-72-6-134 22zM110 204q84-22 122 50-56-42-122-50zM110 204q-54-72-130-34 72 0 130 34zM110 204q-82-14-112 58 50-46 112-58zM110 204q-10-76 56-106-34 44-56 106zM110 204q30 34 18 92-8-52-18-92z"/></g>
+<path fill="none" stroke="#4a1a4f" stroke-width="12" stroke-linecap="round" d="M860 462q-20-90 4-176"/>
+<g fill="#2b1140"><path d="M864 288q42-46 94-14-52-4-94 14zM864 288q60-10 82 40-38-32-82-40zM864 288q-38-50-92-22 52 0 92 22zM864 288q-58-8-78 42 36-34 78-42zM864 288q-6-52 40-72-24 30-40 72z"/></g>
+</svg>
+<h1>Villa Adria</h1>
+<p>Things to do when we’re finally on the same island.</p>
+</header>
+<main>
+<form id="add">
+<input id="add-text" maxlength="200" autocomplete="off" aria-label="New plan" placeholder="What are we doing next time?" required>
+<select id="add-tag" aria-label="Type"></select>
+<button class="go">Add plan</button>
+</form>
+<nav aria-label="Lists"><button type="button" id="v-todo">To do <span id="n-todo"></span></button><button type="button" id="v-done">Done <span id="n-done"></span></button></nav>
+<div id="filters" role="group" aria-label="Filter by type"></div>
+<ul id="list"></ul>
+<p id="empty" hidden></p>
+</main>
+<footer>
+<button type="button" id="me"></button>
+<button type="button" id="sync" aria-live="polite"></button>
+<button type="button" id="open-share">Invite</button>
+</footer>
+<div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="undo">Undo</button></div>
+
+<dialog id="edit" aria-labelledby="edit-h"><form id="edit-form"><h2 id="edit-h">Edit plan</h2>
+<label for="edit-text">Plan</label><input id="edit-text" maxlength="200" required>
+<label for="edit-note">Notes</label><textarea id="edit-note" rows="4" maxlength="2000" placeholder="Links, times, what to bring"></textarea>
+<label for="edit-tag">Type</label><select id="edit-tag"></select>
+<div class="row"><button class="go">Save</button><button type="button" data-close>Cancel</button><button type="button" id="delete">Delete</button></div></form></dialog>
+
+<dialog id="name" aria-labelledby="name-h"><form id="name-form"><h2 id="name-h">Whose bottle is this?</h2>
+<label for="name-text">Your name, shown on the plans you add</label><input id="name-text" maxlength="24" autocomplete="off" required>
+<div class="row"><button class="go">Enter the villa</button><button type="button" data-close>Cancel</button></div></form></dialog>
+
+<dialog id="share" aria-labelledby="share-h"><h2 id="share-h">Share the list</h2>
+<form id="connect"><p>Got an invite link? Just open it. Setting this up for the first time? Paste the GitHub key for the private list.</p>
+<label for="key">Key</label><input id="key" type="password" autocomplete="off" required>
+<div class="row"><button class="go">Connect</button><button type="button" data-close>Cancel</button></div></form>
+<div id="invite"><p>Open the invite link on another phone to see and edit the same list. Anyone with the link can do that, so only send it to each other.</p>
+<div class="row"><button type="button" class="go" id="copy">Copy invite link</button><button type="button" data-close>Close</button><button type="button" id="disconnect">Disconnect this device</button></div>
+<p id="copied" role="status"></p></div></dialog>
+</body>
+</html>
